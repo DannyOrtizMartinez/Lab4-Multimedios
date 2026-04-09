@@ -1,0 +1,77 @@
+/* --- RESET Y ESTILOS BASE --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    background-color: #f4f4f4;
+}
+
+/* Estilo visual común para todos los bloques */
+.bloque {
+    border: 2px solid #fff; /* Borde blanco como en la imagen */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 1.5rem;
+    min-height: 100px;
+}
+
+/* Colores según tu diagrama */
+header, footer { background-color: #0070c0; } /* Azul oscuro */
+nav, aside { background-color: #00b0f0; }    /* Azul claro */
+article { background-color: #bcbcbc; min-height: 300px; } /* Gris */
+
+/* =========================================
+   1. DISEÑO MÓVIL (Por defecto)
+   ========================================= */
+.contenedor-maestro {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+/* En móvil, el orden cambia según la imagen:
+   header -> article -> nav -> aside -> footer */
+header  { order: 1; }
+article { order: 2; }
+nav     { order: 3; }
+aside   { order: 4; }
+footer  { order: 5; }
+
+
+/* =========================================
+   2. DISEÑO ESCRITORIO (Pantalla Completa)
+   Desde 1024px
+   ========================================= */
+@media (min-width: 1024px) {
+    
+    .contenedor-maestro {
+        display: grid;
+        /* Definimos 3 columnas: nav (20%), article (60%), aside (20%) */
+        grid-template-columns: 200px 1fr 200px;
+        gap: 10px;
+        /* Mapa del diseño Holy Grail */
+        grid-template-areas: 
+            "head head head"
+            "n    art  as"
+            "foot foot foot";
+    }
+
+    /* Asignamos cada etiqueta a su área del mapa */
+    header  { grid-area: head; order: unset; }
+    nav     { grid-area: n;    order: unset; }
+    article { grid-area: art;  order: unset; }
+    aside   { grid-area: as;   order: unset; }
+    footer  { grid-area: foot; order: unset; }
+
+    /* Ajustamos alturas para que se vea equilibrado */
+    nav, article, aside {
+        min-height: 450px;
+    }
+}

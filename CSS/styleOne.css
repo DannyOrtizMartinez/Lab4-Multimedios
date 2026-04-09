@@ -1,0 +1,95 @@
+/* --- CONFIGURACIÓN BASE --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: sans-serif;
+    background-color: #f4f4f4;
+    padding: 15px;
+}
+
+.box {
+    background-color: #fff;
+    border: 2px solid #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2.5rem;
+    font-weight: bold;
+    min-height: 120px;
+}
+
+.header-sa {
+    background-color: #d1d1d1;
+    border: 2px solid #000;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+/* =========================================
+   1. ESTADO MÓVIL (Por defecto)
+   ========================================= */
+
+.box-a {
+    display: none; /* A desaparece en móvil */
+}
+
+.main-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.footer-wrapper {
+    display: flex;
+    flex-wrap: wrap; 
+    gap: 15px;
+}
+
+/* C y D comparten fila (50%), E ocupa 100% abajo */
+.box-c, .box-d {
+    flex: 1 1 calc(50% - 8px);
+}
+
+.box-e {
+    flex: 1 1 100%;
+}
+
+/* =========================================
+   2. ESTADO PANTALLA COMPLETA (Desktop)
+   Desde 1024px en adelante
+   ========================================= */
+@media (min-width: 1024px) {
+    
+    .box-a {
+        display: flex; /* A vuelve a aparecer */
+    }
+
+    .main-layout {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        grid-template-areas: 
+            "area-a area-b area-b"
+            "area-f area-f area-f";
+    }
+
+    .box-a { grid-area: area-a; min-height: 350px; }
+    .box-b { grid-area: area-b; min-height: 350px; }
+    
+    .footer-wrapper {
+        grid-area: area-f;
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr; /* C, D, E en una sola fila */
+        gap: 20px;
+    }
+
+    /* Limpiamos estilos de móvil */
+    .box-c, .box-d, .box-e {
+        flex: none;
+        width: auto;
+    }
+}
